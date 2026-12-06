@@ -16,16 +16,49 @@
  * 图片落在 public/images/<slug>/img-01.webp，正文里的
  *   ![[Pasted image 123.png]]  →  ![图 1](/images/<slug>/img-01.webp)
  *   ![[Pasted image 123.png|700]] → <img src="/images/<slug>/img-01.webp" width="700" alt="图 1">
+ *
+ * Obsidian callout 会转成带粗体标题的引用块：
+ *   > [!warning] 前提        →   > **前提**
  */
 import { readFile, writeFile, mkdir, copyFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
+/** Obsidian callout → 普通引用块（标题加粗） */
+const CALLOUT_DEFAULT = {
+  note: '说明',
+  info: '说明',
+  tip: '提示',
+  hint: '提示',
+  important: '要点',
+  warning: '注意',
+  caution: '注意',
+  danger: '警告',
+  question: '疑问',
+  quote: '摘录',
+  example: '示例',
+  todo: '待办',
+};
+
+function convertCallouts(body) {
+  return body.replace(
+    /^([ \t]*)>[ \t]*\[!(\w+)\][ \t]*([^\n]*)$/gm,
+    (whole, indent, type, title) => {
+      const label = (title || '').trim() || CALLOUT_DEFAULT[type.toLowerCase()] || '';
+      return label ? `${indent}> **${label}**` : `${indent}>`;
+    },
+  );
+}
+
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
-const configPath = args.find((a) => !a.startsWith('--'));
+const onlyIndex = args.indexOf('--only');
+const only = onlyIndex >= 0 ? args[onlyIndex + 1] : null;
+const configPath = args.find(
+  (a, i) => !a.startsWith('--') && i !== onlyIndex + 1 && i - 1 !== onlyIndex,
+);
 if (!configPath) {
-  console.error('用法：node scripts/import-obsidian.mjs <config.json> [--dry]');
+  console.error('用法：node scripts/import-obsidian.mjs <config.json> [--only 文件名] [--dry]');
   process.exit(1);
 }
 
@@ -50,8 +83,16 @@ function stripLeadingH1(body) {
 const report = [];
 let outBytes = 0;
 
-for (const item of config.items) {
-  const srcPath = path.join(config.sourceDir ?? '', item.file);
+const targets = only ? config.items.filter((it) => it.file === only || it.slug === only) : config.items;
+if (only && targets.length === 0) {
+  console.error(`配置里没有匹配 "${only}" 的条目`);
+  process.exit(1);
+}
+
+for (const item of targets) {
+  const srcPath = path.isAbsolute(item.file)
+    ? item.file
+    : path.join(config.sourceDir ?? '', item.file);
   const raw = await readFile(srcPath, 'utf8');
   const body0 = /^---\r?\n/.test(raw) ? raw.replace(/^---[\s\S]*?\r?\n---\r?\n/, '') : raw;
 
@@ -60,7 +101,7 @@ for (const item of config.items) {
   const resolved = [];
   const missing = [];
 
-  const bodyWithBlank = stripLeadingH1(body0).replace(
+  const bodyWithBlank = convertCallouts(stripLeadingH1(body0)).replace(
     /!\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g,
     (whole, name, opts) => {
       const fileName = name.trim();
@@ -80,7 +121,7 @@ for (const item of config.items) {
   if (resolved.length > 0 && !dry) await mkdir(outDir, { recursive: true });
 
   for (const img of resolved) {
-    const from = path.join(attachDir, img.fileName);
+    const from = path.join(item.attachDir ?? attachDir, img.fileName);
     const outName = `img-${String(img.index).padStart(2, '0')}.webp`;
     try {
       const buf = await readFile(from);

@@ -5,6 +5,20 @@
   "quality": 88,
   "items": [
     {
+      "file": "E:/knowledge base/web常见漏洞/SQL注入.md",
+      "slug": "sql-zhuru",
+      "category": "xuexi-biji",
+      "title": "SQL 注入：从原理到防御",
+      "description": "成因、联合查询、报错注入、sqlmap 用法与注入类型判断，最后落到预编译为什么能治本。",
+      "tags": [
+        "SQL注入",
+        "sqlmap",
+        "报错注入",
+        "预编译"
+      ],
+      "attachDir": "E:/knowledge base/渗透测试/attachments"
+    },
+    {
       "file": "信息收集.md",
       "slug": "xinxi-shouji",
       "category": "xuexi-biji",
