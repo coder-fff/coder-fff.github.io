@@ -2,7 +2,7 @@
 title: "Windows 内网渗透：C2 上线与免杀"
 description: "Cobalt Strike 团队服务器配置、木马生成与几种免杀思路的实操记录。"
 pubDate: 2026-09-29
-category: shentou-shizhan
+category: bachang-fupan
 tags: ["C2", "免杀", "提权", "Windows"]
 draft: false
 ---

@@ -2,7 +2,7 @@
 title: "Linux 内网渗透：从 fscan 到横向移动"
 description: "外网打点后的完整链路：fscan 扫段、Shiro 漏洞利用、上线监听、搭建代理并横向其他主机。"
 pubDate: 2026-10-12
-category: shentou-shizhan
+category: bachang-fupan
 tags: ["内网渗透", "fscan", "Shiro", "代理"]
 draft: false
 ---

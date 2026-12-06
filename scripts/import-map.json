@@ -10,7 +10,11 @@
       "category": "xuexi-biji",
       "title": "信息收集：常用工具与端口速查",
       "description": "域名、子域、目录、端口、指纹各环节的常用工具，以及常见端口对应的服务与攻击面。",
-      "tags": ["信息收集", "端口", "指纹识别"]
+      "tags": [
+        "信息收集",
+        "端口",
+        "指纹识别"
+      ]
     },
     {
       "file": "内网常见漏洞.md",
@@ -18,7 +22,11 @@
       "category": "xuexi-biji",
       "title": "内网常见漏洞：Redis",
       "description": "Redis 未授权访问的三种利用方式：计划任务反弹 Shell、写 webshell、写公私钥免密登录。",
-      "tags": ["Redis", "未授权访问", "内网"]
+      "tags": [
+        "Redis",
+        "未授权访问",
+        "内网"
+      ]
     },
     {
       "file": "权限提升与权限维持工具.md",
@@ -26,7 +34,11 @@
       "category": "xuexi-biji",
       "title": "权限提升与权限维持工具汇总",
       "description": "Linux / Windows 提权枚举、AD 域内凭据攻击、C2 持久化等公开工具的整理与出处。",
-      "tags": ["提权", "权限维持", "工具"]
+      "tags": [
+        "提权",
+        "权限维持",
+        "工具"
+      ]
     },
     {
       "file": "java反序列化漏洞.md",
@@ -34,23 +46,37 @@
       "category": "bachang-fupan",
       "title": "Java 反序列化：FastJson 与 WebLogic",
       "description": "在靶场复现 FastJson 与 WebLogic 反序列化漏洞的完整请求构造过程。",
-      "tags": ["FastJson", "WebLogic", "反序列化"]
+      "tags": [
+        "FastJson",
+        "WebLogic",
+        "反序列化"
+      ]
     },
     {
       "file": "Linux内网渗透.md",
       "slug": "linux-neiwang-shentou",
-      "category": "shentou-shizhan",
+      "category": "bachang-fupan",
       "title": "Linux 内网渗透：从 fscan 到横向移动",
       "description": "外网打点后的完整链路：fscan 扫段、Shiro 漏洞利用、上线监听、搭建代理并横向其他主机。",
-      "tags": ["内网渗透", "fscan", "Shiro", "代理"]
+      "tags": [
+        "内网渗透",
+        "fscan",
+        "Shiro",
+        "代理"
+      ]
     },
     {
       "file": "Windows内网渗透.md",
       "slug": "windows-neiwang-shentou",
-      "category": "shentou-shizhan",
+      "category": "bachang-fupan",
       "title": "Windows 内网渗透：C2 上线与免杀",
       "description": "Cobalt Strike 团队服务器配置、木马生成与几种免杀思路的实操记录。",
-      "tags": ["C2", "免杀", "提权", "Windows"]
+      "tags": [
+        "C2",
+        "免杀",
+        "提权",
+        "Windows"
+      ]
     }
   ]
 }
