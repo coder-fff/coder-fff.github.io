@@ -54,6 +54,22 @@ node scripts/import.mjs <你的目录> --category xuexi-biji         # 再写入
 
 三个栏目：`xuexi-biji` 学习笔记、`bachang-fupan` 靶场复盘、`shentou-shizhan` 渗透实战。
 
+### 从 Obsidian 笔记导入（带图片）
+
+Obsidian 的图片是 `![[xxx.png]]` 这种 wiki 链接，上面的 `import.mjs` 不认识。用专用脚本：
+
+```bash
+node scripts/import-obsidian.mjs scripts/import-map.json --dry   # 先看清单
+node scripts/import-obsidian.mjs scripts/import-map.json         # 真正写入
+```
+
+配置写在 `scripts/import-map.json`：源目录、`attachDir` 附件目录，以及每篇的 `file` / `slug` / `category` / `title` / `description` / `tags`。脚本会：
+
+1. 把 `![[图]]` 抽到 `public/images/<slug>/img-NN.webp`（限宽 1100、质量 88；实测 18.4 MB 原图压到 1.9 MB）
+2. `![[图|700]]` 这种带宽度的写法转成 `<img width="700">`
+3. 补 frontmatter，并去掉正文开头与页面 h1 重复的一级标题
+
+
 ## 搜索
 
 构建时由 `src/pages/search.json.ts` 生成 `/search.json`（标题、摘要、标签、栏目、正文纯文本，每篇截断 1600 字），前端在 `SearchDialog.astro` 里做纯本地匹配，没有第三方服务，也不上传任何数据。
