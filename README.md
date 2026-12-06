@@ -1,4 +1,4 @@
-# 挖洞笔记 · Astro + GitHub Pages
+# molt's blog · Astro + GitHub Pages
 
 个人 SRC 挖洞记录站。Astro 静态构建，GitHub Actions 自动部署到 GitHub Pages，无数据库、无服务器。
 

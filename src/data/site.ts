@@ -2,7 +2,7 @@
  * 站点身份。换站名、署名、简介、免责声明只改这一个文件。
  */
 export const site = {
-  title: '挖洞笔记',
+  title: "molt's blog",
   /** 署名，显示在页脚与首页 */
   author: 'molt',
   description: '个人 SRC 挖洞记录：学习笔记、靶场复盘与渗透实战。',
