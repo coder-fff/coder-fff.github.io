@@ -77,7 +77,7 @@ node scripts/import-obsidian.mjs scripts/import-map.json         # 真正写入
 - 入口：头部「搜索」按钮，或 `Ctrl K` / `⌘ K`，或在页面任意处按 `/`
 - 匹配：空格分词后要求全部命中；标题 > 标签 > 栏目 > 摘要 > 正文的加权排序
 - 交互：↑↓ 选择、Enter 打开、Esc 关闭；关键词在标题和摘要里高亮
-- 索引体积：4 篇约 6 KB，100 篇大约 150 KB，首次打开弹层时才加载
+- 索引体积：6 篇约 11 KB，100 篇大约 150 KB，首次打开弹层时才加载
 
 ## 部署
 
@@ -86,11 +86,15 @@ node scripts/import-obsidian.mjs scripts/import-map.json         # 真正写入
 3. 仓库 `Settings → Pages → Build and deployment → Source` 选 **GitHub Actions**。
 4. 之后每次 push 都会自动构建部署，地址是 `https://<用户名>.github.io`。
 
+> 第 3 步不能省。若 Source 仍是 `Deploy from a branch`，GitHub 会另起一个 Jekyll 构建，它发布的是仓库源码（没有 `index.html`），一旦它在 Actions 之后完成，成品就被覆盖成 404。判断方法：`GET /repos/{owner}/{repo}/pages` 返回的 `build_type` 应为 `workflow`，是 `legacy` 就说明还没切。
+
+日常写文章的流程就是：`src/content/posts/<栏目>/` 下加一个 `.md` → commit → push，剩下的交给 Actions。
+
 如果你想绑自定义域名：仓库根目录加 `CNAME` 文件写域名，DNS 加一条 `CNAME` 指向 `<用户名>.github.io`，并在 Pages 里勾上 Enforce HTTPS。
 
 ## 发布前自查
 
-- [ ] 厂商名、域名、IP、账号、员工信息全部脱敏
+- [ ] 厂商名、域名、账号、员工信息全部脱敏（自建靶场的私有网段可直接保留）
 - [ ] 未修复漏洞不写可直接利用的细节
 - [ ] 页脚免责声明与事实一致（`src/data/site.ts`）
 - [ ] `npm run build` 本地通过
