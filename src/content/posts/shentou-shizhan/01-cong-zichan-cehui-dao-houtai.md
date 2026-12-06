@@ -2,7 +2,7 @@
 title: "某甲方 SRC：从资产测绘到后台未授权，一条完整的打点链路"
 description: "授权范围内的一次完整测试：子域收集、指纹识别、接口未授权，最后拿到后台管理员权限。厂商与域名已脱敏。"
 pubDate: 2026-12-06
-category: src-shilu
+category: shentou-shizhan
 tags: ["未授权访问", "信息收集", "SRC"]
 draft: false
 ---

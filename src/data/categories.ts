@@ -1,32 +1,26 @@
 /**
  * 栏目配置。`order` 决定首页导航、合集页、侧栏的展示顺序，
  * 任何时候都不要改成按名称或按文章数排序。
- * 改这里同时影响 URL：/heji/<id>/
+ * 改 `id` 会让已有文章路径失效，改 `name` 不会。
  */
 export const categories = [
   {
     order: 1,
-    id: 'src-shilu',
-    name: 'SRC 实录',
-    description: '真实项目里的挖掘过程：信息收集、打点、权限维持，以及每一步的判断依据。',
+    id: 'xuexi-biji',
+    name: '学习笔记',
+    description: '协议、框架、漏洞原理，以及工具与脚本的整理，写成能复用的形状。',
   },
   {
     order: 2,
-    id: 'fuxian',
-    name: '漏洞复现',
-    description: '公开漏洞与 CVE 的本地复现记录，含环境搭建、payload 与踩坑点。',
+    id: 'bachang-fupan',
+    name: '靶场复盘',
+    description: '靶机与复现环境的完整记录：环境、路径、卡点，以及最后为什么能打通。',
   },
   {
     order: 3,
-    id: 'gongju',
-    name: '工具与脚本',
-    description: '自用工具、批量脚本、指纹与字典的整理，以及改造别人的轮子。',
-  },
-  {
-    order: 4,
-    id: 'fupan',
-    name: '复盘与思路',
-    description: '打完之后的回头看：思路偏差、效率问题、方法论沉淀。',
+    id: 'shentou-shizhan',
+    name: '渗透实战',
+    description: '授权范围内的真实项目：信息收集、打点、横向与提权，含脱敏后的请求与判断依据。',
   },
 ] as const;
 

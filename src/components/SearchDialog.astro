@@ -1,0 +1,230 @@
+---
+import { withBase } from '../lib/paths';
+
+const dataUrl = withBase('/search.json');
+---
+
+<dialog class="search-dialog" id="search-dialog" aria-label="搜索文章">
+  <form class="search-form" method="dialog" role="search">
+    <input
+      type="search"
+      id="search-input"
+      name="q"
+      placeholder="搜索标题、标签、正文…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="search-results"
+    />
+    <button class="search-close" type="button" data-search-close aria-label="关闭搜索">Esc</button>
+  </form>
+  <ul class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></ul>
+  <p class="search-empty" id="search-empty" hidden>没有匹配的文章，换个词试试。</p>
+  <p class="search-hint">
+    <span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span>
+  </p>
+</dialog>
+
+<script define:vars={{ dataUrl }}>
+  const dialog = document.getElementById('search-dialog');
+  const input = document.getElementById('search-input');
+  const list = document.getElementById('search-results');
+  const empty = document.getElementById('search-empty');
+
+  let index = null;
+  let loading = null;
+  let active = -1;
+  let results = [];
+
+  async function load() {
+    if (index) return index;
+    if (!loading) {
+      loading = fetch(dataUrl)
+        .then((response) => (response.ok ? response.json() : []))
+        .then((data) => (index = Array.isArray(data) ? data : []))
+        .catch(() => (index = []));
+    }
+    return loading;
+  }
+
+  const normalize = (value) => (value || '').toLocaleLowerCase();
+
+  function score(item, terms) {
+    const fields = [
+      [normalize(item.title), 60],
+      [normalize((item.tags || []).join(' ')), 30],
+      [normalize(item.category), 18],
+      [normalize(item.description), 14],
+      [normalize(item.text), 7],
+    ];
+    let total = 0;
+    for (const term of terms) {
+      let hit = 0;
+      for (const [value, weight] of fields) {
+        if (value.includes(term)) hit += weight;
+      }
+      if (hit === 0) return 0;
+      total += hit;
+    }
+    return total;
+  }
+
+  function highlight(text, terms) {
+    const fragment = document.createDocumentFragment();
+    if (!terms.length || !text) {
+      fragment.append(document.createTextNode(text || ''));
+      return fragment;
+    }
+    const pattern = terms
+      .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .sort((a, b) => b.length - a.length)
+      .join('|');
+    const regex = new RegExp(`(${pattern})`, 'gi');
+    let last = 0;
+    for (const match of text.matchAll(regex)) {
+      if (match.index > last) fragment.append(document.createTextNode(text.slice(last, match.index)));
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      fragment.append(mark);
+      last = match.index + match[0].length;
+    }
+    if (last < text.length) fragment.append(document.createTextNode(text.slice(last)));
+    return fragment;
+  }
+
+  function snippet(item, terms) {
+    const text = item.text || item.description || '';
+    const lower = normalize(text);
+    let at = -1;
+    for (const term of terms) {
+      const found = lower.indexOf(term);
+      if (found >= 0 && (at < 0 || found < at)) at = found;
+    }
+    if (at < 0) return text.slice(0, 90);
+    const start = Math.max(0, at - 32);
+    return `${start > 0 ? '…' : ''}${text.slice(start, start + 96)}`;
+  }
+
+  function render(terms) {
+    list.replaceChildren();
+    results = [];
+    active = -1;
+
+    if (!terms.length) {
+      empty.hidden = true;
+      return;
+    }
+
+    const scored = [];
+    for (const item of index || []) {
+      const value = score(item, terms);
+      if (value > 0) scored.push({ item, value });
+    }
+    scored.sort((a, b) => b.value - a.value);
+    results = scored.slice(0, 12).map((entry) => entry.item);
+
+    if (!results.length) {
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+
+    for (const item of results) {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      const link = document.createElement('a');
+      link.href = item.url;
+
+      const title = document.createElement('span');
+      title.className = 'res-title';
+      title.append(highlight(item.title, terms));
+
+      const meta = document.createElement('span');
+      meta.className = 'res-meta';
+      meta.textContent = `${item.category} · ${item.date}`;
+
+      const snip = document.createElement('span');
+      snip.className = 'res-snippet';
+      snip.append(highlight(snippet(item, terms), terms));
+
+      link.append(title, meta, snip);
+      li.append(link);
+      list.append(li);
+    }
+  }
+
+  function setActive(next) {
+    const nodes = [...list.children];
+    if (!nodes.length) return;
+    active = (next + nodes.length) % nodes.length;
+    nodes.forEach((node, i) => {
+      const on = i === active;
+      node.classList.toggle('active', on);
+      node.setAttribute('aria-selected', String(on));
+      if (on) node.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  async function open() {
+    if (!dialog.open) dialog.showModal();
+    await load();
+    if (!input.value) {
+      render([]);
+    } else {
+      render(normalize(input.value).split(/\s+/).filter(Boolean));
+    }
+    input.focus();
+  }
+
+  function close() {
+    if (dialog.open) dialog.close();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach((button) => {
+    button.addEventListener('click', open);
+  });
+
+  document.querySelectorAll('[data-search-close]').forEach((button) => {
+    button.addEventListener('click', close);
+  });
+
+  input.addEventListener('input', () => {
+    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    render(terms);
+    if (!index && terms.length) load().then(() => render(terms));
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActive(active + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive(active - 1);
+    } else if (event.key === 'Enter') {
+      const link = active >= 0 ? list.children[active]?.querySelector('a') : list.firstElementChild?.querySelector('a');
+      if (link) {
+        event.preventDefault();
+        window.location.href = link.href;
+      }
+    }
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const isK = event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey);
+    const isSlash = event.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '');
+    if (isK || isSlash) {
+      event.preventDefault();
+      open();
+    }
+  });
+
+  const kbd = document.querySelector('[data-search-kbd]');
+  if (kbd) kbd.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+</script>

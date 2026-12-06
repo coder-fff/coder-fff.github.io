@@ -2,7 +2,7 @@
 title: "漏洞复现：一个文件上传绕过点从环境搭建到 getshell"
 description: "以 CVE-XXXX-XXXX 为例的本地复现流程：Docker 起环境、定位校验逻辑、构造绕过 payload、验证影响面。"
 pubDate: 2026-12-01
-category: fuxian
+category: bachang-fupan
 tags: ["文件上传", "复现", "Docker"]
 draft: false
 ---

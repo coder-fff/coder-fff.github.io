@@ -2,7 +2,7 @@
 title: "打了 60 个目标之后，我改掉了三个习惯"
 description: "不是技巧总结，是流程反思：为什么“先扫再看”效率低、为什么报告写不清楚会被降级、为什么复盘要当天写。"
 pubDate: 2026-11-28
-category: fupan
+category: xuexi-biji
 tags: ["方法论", "复盘"]
 draft: false
 ---

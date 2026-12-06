@@ -30,7 +30,7 @@ npm run preview  # 预览构建结果
 title: "标题"
 description: "列表页和 SEO 用的摘要，一两句"
 pubDate: 2026-12-06
-category: src-shilu
+category: shentou-shizhan
 tags: ["未授权访问", "信息收集"]
 draft: false
 ---
@@ -46,8 +46,20 @@ draft: false
 把文件按栏目放进 `src/content/posts/<栏目id>/`，缺 frontmatter 的用 `scripts/import.mjs` 补齐（标题取首个 `#` 或文件名，日期取文件修改时间），再手工校正：
 
 ```bash
-node scripts/import.mjs <你的目录>
+node scripts/import.mjs <你的目录> --category xuexi-biji --dry   # 先预览
+node scripts/import.mjs <你的目录> --category xuexi-biji         # 再写入
 ```
+
+三个栏目：`xuexi-biji` 学习笔记、`bachang-fupan` 靶场复盘、`shentou-shizhan` 渗透实战。
+
+## 搜索
+
+构建时由 `src/pages/search.json.ts` 生成 `/search.json`（标题、摘要、标签、栏目、正文纯文本，每篇截断 1600 字），前端在 `SearchDialog.astro` 里做纯本地匹配，没有第三方服务，也不上传任何数据。
+
+- 入口：头部「搜索」按钮，或 `Ctrl K` / `⌘ K`，或在页面任意处按 `/`
+- 匹配：空格分词后要求全部命中；标题 > 标签 > 栏目 > 摘要 > 正文的加权排序
+- 交互：↑↓ 选择、Enter 打开、Esc 关闭；关键词在标题和摘要里高亮
+- 索引体积：4 篇约 6 KB，100 篇大约 150 KB，首次打开弹层时才加载
 
 ## 部署
 
@@ -74,9 +86,10 @@ src/
   data/site.ts             站点身份
   data/categories.ts       栏目与顺序
   layouts/BaseLayout.astro 页面骨架、主题切换
-  components/              头部、侧栏、列表、页脚
-  pages/                   首页、合集、栏目、文章、404
+  components/              头部、侧栏、列表、页脚、搜索弹层
+  pages/                   首页、合集、栏目、文章、404、search.json
   lib/                     排序、路径、日期
+  pages/search.json.ts     构建期生成搜索索引
   styles/global.css        设计令牌与排版
 public/                    favicon 等原样拷贝的资源
 ```

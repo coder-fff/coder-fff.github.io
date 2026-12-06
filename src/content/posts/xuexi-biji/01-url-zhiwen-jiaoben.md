@@ -2,7 +2,7 @@
 title: "一个 40 行的小脚本：把一批 URL 的指纹和标题一次收齐"
 description: "不用重型扫描器，只做三件事：并发探活、抓标题、按关键字打标签，输出成能直接粘进报告的表。"
 pubDate: 2026-12-04
-category: gongju
+category: xuexi-biji
 tags: ["Python", "指纹", "脚本"]
 draft: false
 ---
