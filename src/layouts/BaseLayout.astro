@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description = site.description, categoryId } = Astro.props;
-const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.author}`;
+const pageTitle = title ? `${title} · ${site.title}` : site.title;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
 ---
 
