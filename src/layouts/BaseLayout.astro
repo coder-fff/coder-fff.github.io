@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CategoryNav from '../components/CategoryNav.astro';
+import { site } from '../data/site';
+import type { CategoryId } from '../data/categories';
+
+interface Props {
+  title?: string;
+  description?: string;
+  categoryId?: CategoryId;
+}
+
+const { title, description = site.description, categoryId } = Astro.props;
+const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.author}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sec-blog-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <SiteHeader active={categoryId ? 'catalog' : undefined} />
+    <div class="shell page-frame">
+      <aside class="sidebar">
+        <CategoryNav current={categoryId} />
+      </aside>
+      <main id="main">
+        <slot />
+      </main>
+    </div>
+    <SiteFooter />
+    <script>
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+      function sync() {
+        const dark = root.dataset.theme === 'dark';
+        buttons.forEach((button) => button.setAttribute('aria-pressed', String(dark)));
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('sec-blog-theme', next);
+          } catch (error) {}
+          sync();
+        });
+      });
+
+      sync();
+    </script>
+  </body>
+</html>

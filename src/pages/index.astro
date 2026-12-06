@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../data/site';
+import { orderedCategories } from '../data/categories';
+import { catalogPath } from '../lib/paths';
+import { getPosts, recentPosts } from '../lib/posts';
+import { year } from '../lib/dates';
+
+const posts = await getPosts();
+const latest = recentPosts(posts, 8);
+const categories = orderedCategories();
+const latestYear = posts.length > 0 ? year(posts[0].data.pubDate) : '';
+---
+
+<BaseLayout>
+  <p class="eyebrow">SRC · 挖洞记录</p>
+  <h1>{site.title}</h1>
+  <p class="lede">{site.tagline}</p>
+  <p class="meta">
+    共 {posts.length} 篇 · {categories.length} 个栏目{latestYear && ` · 更新至 ${latestYear} 年`}
+  </p>
+
+  <section aria-labelledby="recent-heading">
+    <h2 id="recent-heading">最近更新</h2>
+    <PostList posts={latest} showCategory />
+    <p class="meta" style="margin-top:16px">
+      <a href={catalogPath}>按栏目浏览全部 →</a>
+    </p>
+  </section>
+</BaseLayout>

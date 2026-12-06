@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getCategory, orderedCategories, type Category } from '../../data/categories';
+import { postsInCategory, getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return orderedCategories().map((category) => ({
+    params: { id: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const posts = await getPosts();
+const list = postsInCategory(posts, category.id);
+---
+
+<BaseLayout title={category.name} description={category.description} categoryId={category.id}>
+  <p class="eyebrow">合集</p>
+  <h1>{category.name}</h1>
+  <p class="lede">{category.description}</p>
+  <p class="meta">{list.length} 篇</p>
+
+  <section aria-label="文章列表">
+    {
+      list.length > 0 ? (
+        <PostList posts={list} />
+      ) : (
+        <p class="lede" style="margin-top:24px">这个栏目还没有文章。</p>
+      )
+    }
+  </section>
+</BaseLayout>

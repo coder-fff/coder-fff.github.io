@@ -1,0 +1,30 @@
+---
+import { getCategory } from '../data/categories';
+import { formatDate, isoDate } from '../lib/dates';
+import { postPath } from '../lib/paths';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** 是否在每行前面显示栏目名（跨栏目列表需要，栏目内列表不需要） */
+  showCategory?: boolean;
+}
+
+const { posts, showCategory = false } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <a class="title" href={postPath(post.id)}>
+          {post.data.title}
+        </a>
+        <span class="post-kicker">
+          {showCategory && <>{getCategory(post.data.category).name} · </>}
+          <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        </span>
+      </li>
+    ))
+  }
+</ol>

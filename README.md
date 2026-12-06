@@ -1,0 +1,82 @@
+# 挖洞笔记 · Astro + GitHub Pages
+
+个人 SRC 挖洞记录站。Astro 静态构建，GitHub Actions 自动部署到 GitHub Pages，无数据库、无服务器。
+
+## 发布前要改的三个地方
+
+| 文件 | 改什么 |
+| --- | --- |
+| `astro.config.mjs` | `site` 换成你的真实地址，如 `https://yourname.github.io` |
+| `src/data/site.ts` | 站名、署名、简介、免责声明、社交链接 |
+| `src/data/categories.ts` | 栏目名称与顺序（改 `id` 会让已有文章路径失效） |
+
+顺便把 `public/favicon.svg` 换成自己的图标。
+
+## 本地开发
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # 产物在 dist/
+npm run preview  # 预览构建结果
+```
+
+## 写文章
+
+新建 `src/content/posts/<栏目id>/<文件名>.md`，URL 就是 `/posts/<栏目id>/<文件名>/`。
+
+```md
+---
+title: "标题"
+description: "列表页和 SEO 用的摘要，一两句"
+pubDate: 2026-12-06
+category: src-shilu
+tags: ["未授权访问", "信息收集"]
+draft: false
+---
+```
+
+- `category` 必须是 `src/data/categories.ts` 里的 `id`，写错构建会直接报错。
+- `draft: true` 的文章不会出现在任何页面，但保留在仓库里。
+- 文件名建议用英文或拼音，改文件名等于改 URL。
+- 代码块用 ``` 围栏，构建时由 Shiki 预渲染高亮，访客不需要加载 JS。
+
+## 批量导入已有 Markdown
+
+把文件按栏目放进 `src/content/posts/<栏目id>/`，缺 frontmatter 的用 `scripts/import.mjs` 补齐（标题取首个 `#` 或文件名，日期取文件修改时间），再手工校正：
+
+```bash
+node scripts/import.mjs <你的目录>
+```
+
+## 部署
+
+1. 在 GitHub 建一个名为 `<你的用户名>.github.io` 的仓库（必须是这个格式，站点才会发布在域名根路径）。
+2. 推到 `main` 分支。
+3. 仓库 `Settings → Pages → Build and deployment → Source` 选 **GitHub Actions**。
+4. 之后每次 push 都会自动构建部署，地址是 `https://<用户名>.github.io`。
+
+如果你想绑自定义域名：仓库根目录加 `CNAME` 文件写域名，DNS 加一条 `CNAME` 指向 `<用户名>.github.io`，并在 Pages 里勾上 Enforce HTTPS。
+
+## 发布前自查
+
+- [ ] 厂商名、域名、IP、账号、员工信息全部脱敏
+- [ ] 未修复漏洞不写可直接利用的细节
+- [ ] 页脚免责声明与事实一致（`src/data/site.ts`）
+- [ ] `npm run build` 本地通过
+
+## 目录结构
+
+```
+src/
+  content.config.ts        文章 schema
+  content/posts/<栏目>/     Markdown 正文
+  data/site.ts             站点身份
+  data/categories.ts       栏目与顺序
+  layouts/BaseLayout.astro 页面骨架、主题切换
+  components/              头部、侧栏、列表、页脚
+  pages/                   首页、合集、栏目、文章、404
+  lib/                     排序、路径、日期
+  styles/global.css        设计令牌与排版
+public/                    favicon 等原样拷贝的资源
+```

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { orderedCategories } from '../../data/categories';
+import { categoryPath } from '../../lib/paths';
+import { countInCategory, getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const categories = orderedCategories();
+---
+
+<BaseLayout title="合集" description="按栏目浏览全部文章。">
+  <p class="eyebrow">合集</p>
+  <h1>合集</h1>
+  <p class="lede">按栏目归类，顺序固定，不随文章数量变化。</p>
+
+  <section aria-label="栏目列表">
+    <ul class="catalog-grid">
+      {
+        categories.map((category) => (
+          <li>
+            <a href={categoryPath(category.id)}>
+              <h3>{category.name}</h3>
+              <p>{category.description}</p>
+              <span class="count">{countInCategory(posts, category.id)} 篇</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategory } from '../../data/categories';
+import { formatDate, isoDate } from '../../lib/dates';
+import { categoryPath, postPath } from '../../lib/paths';
+import { getPosts, neighbors } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const category = getCategory(post.data.category);
+const { prev, next } = neighbors(await getPosts(), post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} categoryId={category.id}>
+  <article class="article">
+    <header>
+      <p class="eyebrow">
+        <a href={categoryPath(category.id)}>{category.name}</a>
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        {
+          post.data.tags.length > 0 && (
+            <>
+              {' · '}
+              {post.data.tags.map((tag, index) => (
+                <>
+                  {index > 0 && ' / '}
+                  <span>#{tag}</span>
+                </>
+              ))}
+            </>
+          )
+        }
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="continuous" aria-label="连续阅读">
+      <div>
+        <span class="post-kicker">上一篇</span>
+        {
+          prev ? (
+            <a rel="prev" href={postPath(prev.id)}>
+              {prev.data.title}
+            </a>
+          ) : (
+            <span class="empty">已是本栏目第一篇</span>
+          )
+        }
+      </div>
+      <div class="continuous-next">
+        <span class="post-kicker">下一篇</span>
+        {
+          next ? (
+            <a rel="next" href={postPath(next.id)}>
+              {next.data.title}
+            </a>
+          ) : (
+            <span class="empty">已是本栏目最后一篇</span>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import { catalogPath, homePath } from '../lib/paths';
+import { site } from '../data/site';
+
+interface Props {
+  active?: 'home' | 'catalog';
+}
+
+const { active } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={homePath}>
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span class="brand-name">{site.title}</span>
+    </a>
+    <div class="header-actions">
+      <nav class="nav-group" aria-label="站内">
+        <a href={homePath} aria-current={active === 'home' ? 'page' : undefined}>首页</a>
+        <a href={catalogPath} aria-current={active === 'catalog' ? 'page' : undefined}>合集</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <span class="when-light">深色</span><span class="when-dark">浅色</span>
+      </button>
+    </div>
+  </div>
+</header>

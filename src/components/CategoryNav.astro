@@ -1,0 +1,30 @@
+---
+import { orderedCategories, type CategoryId } from '../data/categories';
+import { categoryPath, catalogPath } from '../lib/paths';
+
+interface Props {
+  current?: CategoryId;
+}
+
+const { current } = Astro.props;
+const categories = orderedCategories();
+---
+
+<nav class="category-nav" aria-label="栏目">
+  <p class="eyebrow"><a href={catalogPath}>栏目</a></p>
+  <ol>
+    {
+      categories.map((category) => (
+        <li>
+          <a
+            href={categoryPath(category.id)}
+            aria-current={current === category.id ? 'page' : undefined}
+          >
+            <span class="nav-index">{category.order}</span>
+            {category.name}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

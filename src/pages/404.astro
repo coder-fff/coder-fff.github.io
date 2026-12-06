@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { catalogPath, homePath } from '../lib/paths';
+---
+
+<BaseLayout title="页面不存在">
+  <p class="eyebrow">404</p>
+  <h1>这个页面不存在</h1>
+  <p class="lede">链接可能已经改了，或者文章被撤下。去<a href={catalogPath}>合集</a>里翻一翻。</p>
+  <p class="meta"><a href={homePath}>返回首页 →</a></p>
+</BaseLayout>

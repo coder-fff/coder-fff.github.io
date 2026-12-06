@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <p class="disclaimer">{site.disclaimer}</p>
+    <p class="footer-meta">
+      <span>© {year} {site.author}</span>
+      {
+        site.links.map((link) => (
+          <>
+            <span class="sep">·</span>
+            <a href={link.href}>{link.label}</a>
+          </>
+        ))
+      }
+    </p>
+  </div>
+</footer>
