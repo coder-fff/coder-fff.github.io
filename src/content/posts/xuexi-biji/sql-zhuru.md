@@ -559,8 +559,6 @@ sqlmap -r request.txt --batch --technique=BT --level=3 --risk=3 --threads=5
 
 ### 防御思路：常规防御 vs 核心方案
 
-![图 4](/images/sql-zhuru/img-04.webp)
-
 - **常规防御方法**：加 WAF、做输入过滤、限制数据库权限、代码层防御。这些是"外围加锁"，
   能提高门槛、降低危害，但都治标不治本，绕过手段一直在更新。
 - **核心终极方案**：预编译（参数化查询）技术。把 SQL 结构与数据彻底分开，从原理上让注入的语法失效。
@@ -591,7 +589,7 @@ SELECT * FROM users WHERE id = ?;
 
 #### PHP mysqli（预处理语句）
 
-![图 5](/images/sql-zhuru/img-05.webp)
+![图 4](/images/sql-zhuru/img-04.webp)
 
 把图里的代码补全成能直接跑的完整例子：
 
