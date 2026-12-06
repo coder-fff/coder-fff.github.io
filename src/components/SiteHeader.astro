@@ -1,5 +1,5 @@
 ---
-import { catalogPath, homePath } from '../lib/paths';
+import { catalogPath, homePath, withBase } from '../lib/paths';
 import { site } from '../data/site';
 
 interface Props {
@@ -12,7 +12,21 @@ const { active } = Astro.props;
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href={homePath}>
-      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      {
+        site.avatar ? (
+          <img
+            class="brand-avatar"
+            src={withBase(site.avatar)}
+            alt=""
+            width="32"
+            height="32"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        )
+      }
       <span class="brand-name">{site.title}</span>
     </a>
     <div class="header-actions">

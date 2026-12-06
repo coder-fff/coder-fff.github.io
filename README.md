@@ -2,15 +2,17 @@
 
 个人 SRC 挖洞记录站。Astro 静态构建，GitHub Actions 自动部署到 GitHub Pages，无数据库、无服务器。
 
-## 发布前要改的三个地方
+线上地址：https://coder-fff.github.io
+
+## 想改的话，主要看这三个文件
 
 | 文件 | 改什么 |
 | --- | --- |
-| `astro.config.mjs` | `site` 换成你的真实地址，如 `https://yourname.github.io` |
-| `src/data/site.ts` | 站名、署名、简介、免责声明、社交链接 |
+| `astro.config.mjs` | `site`（当前 `https://coder-fff.github.io`）、`base` |
+| `src/data/site.ts` | 站名、署名、简介、头像、免责声明、社交链接 |
 | `src/data/categories.ts` | 栏目名称与顺序（改 `id` 会让已有文章路径失效） |
 
-顺便把 `public/favicon.svg` 换成自己的图标。
+换头像就是把 `public/avatar.jpg` 换掉；不要头像就把 `site.ts` 里的 `avatar` 留空，会回退成 `</>` 字母标。
 
 ## 本地开发
 
