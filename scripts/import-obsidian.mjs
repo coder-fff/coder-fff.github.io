@@ -40,6 +40,45 @@ const CALLOUT_DEFAULT = {
   todo: '待办',
 };
 
+/**
+ * 标题层级归一化。
+ * 笔记常从 ### 甚至 ##### 开始写，渲染出来是跳级的 h5，又小又不利于 SEO。
+ * 这里把文中出现的层级按顺序映射成 h2、h3、h4…，保持相对深浅不变。
+ * 代码块里的 # 不动。
+ */
+function normalizeHeadings(body) {
+  const lines = body.split('\n');
+  let fence = false;
+  const levels = [];
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    if (fence) continue;
+    const m = /^(#{1,6})\s+\S/.exec(line);
+    if (m) {
+      const lv = m[1].length;
+      if (!levels.includes(lv)) levels.push(lv);
+    }
+  }
+  if (levels.length === 0) return body;
+  const sorted = [...levels].sort((a, b) => a - b);
+  const map = new Map(sorted.map((lv, i) => [lv, Math.min(2 + i, 6)]));
+  if (sorted.every((lv) => map.get(lv) === lv)) return body;
+
+  fence = false;
+  return lines
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        fence = !fence;
+        return line;
+      }
+      if (fence) return line;
+      const m = /^(#{1,6})(\s+\S.*)$/.exec(line);
+      if (!m) return line;
+      return '#'.repeat(map.get(m[1].length)) + m[2];
+    })
+    .join('\n');
+}
+
 function convertCallouts(body) {
   return body.replace(
     /^([ \t]*)>[ \t]*\[!(\w+)\][ \t]*([^\n]*)$/gm,
@@ -101,10 +140,12 @@ for (const item of targets) {
   const resolved = [];
   const missing = [];
 
-  const bodyWithBlank = convertCallouts(stripLeadingH1(body0)).replace(
+  const bodyWithBlank = normalizeHeadings(convertCallouts(stripLeadingH1(body0))).replace(
     /!\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g,
     (whole, name, opts) => {
       const fileName = name.trim();
+      // skipImages：整篇不带图（截图含真实企业信息时用），链接直接丢掉
+      if (item.skipImages) return '';
       let index = used.get(fileName);
       if (index === undefined) {
         index = used.size + 1;
@@ -114,6 +155,9 @@ for (const item of targets) {
       return `\u0000IMG${index}\u0000`;
     },
   );
+
+  // 丢掉图片后可能留下连续空行，压成一个
+  const cleaned = item.skipImages ? bodyWithBlank.replace(/\n{3,}/g, '\n\n') : bodyWithBlank;
 
   // 2) 处理图片：转 WebP、限宽
   const outDir = path.join('public', 'images', item.slug);
@@ -148,7 +192,7 @@ for (const item of targets) {
   }
 
   // 3) 回填图片标记
-  let body = bodyWithBlank.replace(/\u0000IMG(\d+)\u0000/g, (whole, n) => {
+  let body = cleaned.replace(/\u0000IMG(\d+)\u0000/g, (whole, n) => {
     const img = images[Number(n) - 1];
     if (!img || !img.out) return whole;
     const size = img.opts && /^\d+$/.test(img.opts) ? Number(img.opts) : null;
