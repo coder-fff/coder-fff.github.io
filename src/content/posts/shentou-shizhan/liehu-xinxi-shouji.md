@@ -1,5 +1,5 @@
 ---
-title: "猎洞实战：企业资产信息收集"
+title: "信息收集"
 description: "从根域名到边缘资产的五个方向：企业信息平台、ICP 备案、空间搜索引擎、小程序与 APP，以及证书和 C 段这类模糊资产。"
 pubDate: 2026-12-07
 category: shentou-shizhan
