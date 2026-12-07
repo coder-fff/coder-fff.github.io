@@ -10,8 +10,8 @@ draft: false
 ## 1.根域名收集
 
 ### 1.1 爱企查，企查查，凤鸟(现在注册送五年svip)
-![图 1](/images/liehu-xinxi-shouji/img-01.webp)
 
+![图 1](/images/liehu-xinxi-shouji/img-01.webp)
 
 ### 1.2 icp备案查询（https://beian.miit.gov.cn）
 ![图 2](/images/liehu-xinxi-shouji/img-02.webp)
