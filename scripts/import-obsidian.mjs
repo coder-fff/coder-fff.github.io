@@ -146,6 +146,8 @@ for (const item of targets) {
       const fileName = name.trim();
       // skipImages：整篇不带图（截图含真实企业信息时用），链接直接丢掉
       if (item.skipImages) return '';
+      // skipImageFiles：只丢掉指定文件名的图（部分截图含真实信息时用）
+      if ((item.skipImageFiles ?? []).includes(fileName)) return '';
       let index = used.get(fileName);
       if (index === undefined) {
         index = used.size + 1;
@@ -157,7 +159,8 @@ for (const item of targets) {
   );
 
   // 丢掉图片后可能留下连续空行，压成一个
-  const cleaned = item.skipImages ? bodyWithBlank.replace(/\n{3,}/g, '\n\n') : bodyWithBlank;
+  const droppedSome = item.skipImages || (item.skipImageFiles ?? []).length > 0;
+  const cleaned = droppedSome ? bodyWithBlank.replace(/\n{3,}/g, '\n\n') : bodyWithBlank;
 
   // 2) 处理图片：转 WebP、限宽
   const outDir = path.join('public', 'images', item.slug);
