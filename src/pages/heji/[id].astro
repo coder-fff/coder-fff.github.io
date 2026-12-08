@@ -23,7 +23,6 @@ const list = postsInCategory(posts, category.id);
 <BaseLayout title={category.name} description={category.description} categoryId={category.id}>
   <p class="eyebrow">合集</p>
   <h1>{category.name}</h1>
-  <p class="lede">{category.description}</p>
   <p class="meta">{list.length} 篇</p>
 
   <section aria-label="文章列表">

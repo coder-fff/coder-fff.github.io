@@ -20,7 +20,6 @@ const categories = orderedCategories();
           <li>
             <a href={categoryPath(category.id)}>
               <h3>{category.name}</h3>
-              <p>{category.description}</p>
               <span class="count">{countInCategory(posts, category.id)} 篇</span>
             </a>
           </li>
