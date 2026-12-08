@@ -2,24 +2,36 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../data/site';
-import { orderedCategories } from '../data/categories';
-import { catalogPath } from '../lib/paths';
+import { catalogPath, withBase } from '../lib/paths';
 import { getPosts, recentPosts } from '../lib/posts';
-import { year } from '../lib/dates';
+import { computeStats, formatCount } from '../lib/stats';
 
 const posts = await getPosts();
 const latest = recentPosts(posts, 8);
-const categories = orderedCategories();
-const latestYear = posts.length > 0 ? year(posts[0].data.pubDate) : '';
+const stats = computeStats(posts);
 ---
 
 <BaseLayout>
-  <p class="eyebrow">网络安全 · 学习与实战</p>
-  <h1>{site.title}</h1>
-  <p class="lede">{site.tagline}</p>
-  <p class="meta">
-    共 {posts.length} 篇 · {categories.length} 个栏目{latestYear && ` · 更新至 ${latestYear} 年`}
-  </p>
+  <section class="hero">
+    <img
+      class="hero-avatar"
+      src={withBase(site.avatar)}
+      alt={`${site.author} 的头像`}
+      width="112"
+      height="112"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="hero-body">
+      <h1>{site.title}</h1>
+      <p class="hero-desc">{site.tagline}</p>
+      <p class="hero-stats">
+        <span><strong>{stats.posts}</strong>篇文章</span>
+        <span><strong>{formatCount(stats.chars)}</strong>字</span>
+        <span><strong>{stats.images}</strong>图片</span>
+      </p>
+    </div>
+  </section>
 
   <section aria-labelledby="recent-heading">
     <h2 id="recent-heading">最近更新</h2>
