@@ -105,6 +105,33 @@
         "FOFA"
       ],
       "attachDir": "E:/knowledge base/猎洞实战/attachments"
+    },
+    {
+      "file": "E:/knowledge base/猎洞实战/EDU特殊信息收集.md",
+      "slug": "edu-xinxi-shouji",
+      "category": "shentou-shizhan",
+      "title": "EDU特殊信息收集",
+      "description": "面向教育网的专项信息收集：学号来源、统一认证默认口令、密保与改密逻辑，以及社交平台和 GitHub 上的泄露面。",
+      "tags": [
+        "EDU",
+        "学号",
+        "统一认证",
+        "信息收集"
+      ],
+      "attachDir": "E:/knowledge base/猎洞实战/attachments"
+    },
+    {
+      "file": "E:/knowledge base/猎洞实战/空白页，中间件如何渗透？.md",
+      "slug": "kongbaiye-zhongjianjian",
+      "category": "shentou-shizhan",
+      "title": "空白页，中间件如何渗透？",
+      "description": "看起来空的页面也可能藏着后台路径：目录爆破字典命中率、以及用谷歌语法从浏览器留痕里翻出内部系统。",
+      "tags": [
+        "目录爆破",
+        "谷歌语法",
+        "隐藏路径"
+      ],
+      "attachDir": "E:/knowledge base/猎洞实战/attachments"
     }
   ]
 }
