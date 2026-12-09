@@ -132,6 +132,35 @@
         "隐藏路径"
       ],
       "attachDir": "E:/knowledge base/猎洞实战/attachments"
+    },
+    {
+      "file": "E:/knowledge base/渗透前置知识/渗透前置知识-TCP,UDP,HTTP协议与端口号.md",
+      "slug": "qianzhi-xieyi-yu-duankou",
+      "category": "xuexi-biji",
+      "title": "渗透前置知识-TCP,UDP,HTTP协议与端口号",
+      "description": "端口号的作用与取值范围、TCP/UDP/HTTP 的分层关系与区别，以及 IP、域名和 DNS 各自负责什么。",
+      "tags": [
+        "TCP",
+        "UDP",
+        "HTTP",
+        "端口号",
+        "DNS"
+      ],
+      "pubDate": "2026-12-09",
+      "attachDir": "E:/knowledge base/渗透前置知识/attachments"
+    },
+    {
+      "file": "E:/knowledge base/渗透前置知识/渗透前置知识-网站状态码.md",
+      "slug": "qianzhi-zhuangtaima",
+      "category": "xuexi-biji",
+      "title": "渗透前置知识-网站状态码",
+      "description": "HTTP 状态码的五类划分与速查表：每个码的含义、常见场景，以及排查时该怎么看。",
+      "tags": [
+        "HTTP",
+        "状态码",
+        "响应码"
+      ],
+      "pubDate": "2026-12-09"
     }
   ]
 }
