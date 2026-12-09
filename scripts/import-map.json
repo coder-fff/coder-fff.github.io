@@ -161,6 +161,21 @@
         "响应码"
       ],
       "pubDate": "2026-12-09"
+    },
+    {
+      "file": "E:/knowledge base/渗透前置知识/网络安全常用编码.md",
+      "slug": "changyong-bianma",
+      "category": "xuexi-biji",
+      "title": "网络安全常用编码",
+      "description": "base64、URL 编码的规则与用途，ASCII 字符对照表，以及 UTF-8 与 GBK 各自的适用场景。",
+      "tags": [
+        "base64",
+        "URL编码",
+        "ASCII",
+        "UTF-8",
+        "GBK"
+      ],
+      "pubDate": "2026-12-09"
     }
   ]
 }
