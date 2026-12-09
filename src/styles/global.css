@@ -718,6 +718,22 @@ h2 {
   color: var(--muted-fg);
 }
 
+/* 列数多的表（如 ASCII 对照表共 8 列）在窄屏会把正文撑出屏幕，
+   这里让表格自己横向滚动，不再挤坏整页布局。 */
+@media (max-width: 620px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 七列以上（ASCII 对照表这类短字段表格）：不折行，改成横向滑动 */
+  .prose table:has(thead th:nth-child(7)) th,
+  .prose table:has(thead th:nth-child(7)) td {
+    white-space: nowrap;
+  }
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
