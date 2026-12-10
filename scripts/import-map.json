@@ -8,14 +8,15 @@
       "file": "E:/knowledge base/web常见漏洞/SQL注入.md",
       "slug": "sql-zhuru",
       "category": "xuexi-biji",
-      "title": "SQL 注入：从原理到防御",
-      "description": "成因、联合查询、报错注入、sqlmap 用法与注入类型判断，最后落到预编译为什么能治本。",
+      "title": "SQL注入",
+      "description": "成因、整型与字符型两类注入的判断方法、联合查询取数链路，以及报错、布尔、时间盲注和宽字节、堆叠、二次注入、sqlmap 用法。",
       "tags": [
         "SQL注入",
         "sqlmap",
         "报错注入",
-        "预编译"
+        "盲注"
       ],
+      "pubDate": "2026-12-06",
       "attachDir": "E:/knowledge base/渗透测试/attachments"
     },
     {
