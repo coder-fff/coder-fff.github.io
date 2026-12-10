@@ -20,6 +20,21 @@
       "attachDir": "E:/knowledge base/渗透测试/attachments"
     },
     {
+      "file": "E:/knowledge base/web常见漏洞/SQL注入如何getshell.md",
+      "slug": "sql-zhuru-getshell",
+      "category": "xuexi-biji",
+      "title": "SQL注入如何getshell",
+      "description": "MySQL 数据库 getshell 的三个前置条件与实战中的现实情况，以及 into outfile 写木马在允许与不允许两种情形下的写法。",
+      "tags": [
+        "SQL注入",
+        "getshell",
+        "into outfile",
+        "secure_file_priv"
+      ],
+      "pubDate": "2026-12-10",
+      "attachDir": "E:/knowledge base/web常见漏洞/attachments"
+    },
+    {
       "file": "信息收集.md",
       "slug": "xinxi-shouji",
       "category": "xuexi-biji",
