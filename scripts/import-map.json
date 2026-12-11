@@ -35,6 +35,21 @@
       "attachDir": "E:/knowledge base/web常见漏洞/attachments"
     },
     {
+      "file": "E:/knowledge base/web常见漏洞/XSS-跨站脚本攻击.md",
+      "slug": "xss-kuaizhan-jiaoben",
+      "category": "xuexi-biji",
+      "title": "XSS-跨站脚本攻击",
+      "description": "XSS 的原理与反射型、DOM 型、存储型三类的区别，从无危害标签到 bp 抓包的检测流程，以及为什么测到即止、不要利用。",
+      "tags": [
+        "XSS",
+        "反射型",
+        "存储型",
+        "DOM型"
+      ],
+      "pubDate": "2026-12-11",
+      "attachDir": "E:/knowledge base/web常见漏洞/attachments"
+    },
+    {
       "file": "信息收集.md",
       "slug": "xinxi-shouji",
       "category": "xuexi-biji",
