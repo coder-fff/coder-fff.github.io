@@ -207,6 +207,22 @@
         "GBK"
       ],
       "pubDate": "2026-12-09"
+    },
+    {
+      "file": "E:/knowledge base/猎洞实战/登录口的24种渗透手法.md",
+      "slug": "denglukou-24-zhong-shoufa",
+      "category": "shentou-shizhan",
+      "title": "登录口的24种渗透手法",
+      "description": "一个登录框能测什么：弱口令与爆破、返回包篡改任意登录、万能密码，到验证码与短信验证码的各类缺陷、隐藏接口、指纹打框架、小程序转网页端，共 24 种。",
+      "tags": [
+        "登录口",
+        "弱口令",
+        "验证码",
+        "越权",
+        "任意登录"
+      ],
+      "pubDate": "2026-12-12",
+      "attachDir": "E:/knowledge base/猎洞实战/attachments"
     }
   ]
 }
