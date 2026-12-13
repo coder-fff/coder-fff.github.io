@@ -223,6 +223,21 @@
       ],
       "pubDate": "2026-12-12",
       "attachDir": "E:/knowledge base/猎洞实战/attachments"
+    },
+    {
+      "file": "E:/knowledge base/web常见漏洞/文件上传漏洞.md",
+      "slug": "wenjian-shangchuan-loudong",
+      "category": "xuexi-biji",
+      "title": "文件上传漏洞",
+      "description": "前端校验、MIME 类型绕过、黑名单与白名单（图片马）四类绕过思路，快速判断黑白名单的方法，以及实战里只用 phpinfo 或 echo 证明解析、绝不上木马的边界。",
+      "tags": [
+        "文件上传",
+        "绕过",
+        "webshell",
+        "图片马"
+      ],
+      "pubDate": "2026-12-13",
+      "attachDir": "E:/knowledge base/web常见漏洞/attachments"
     }
   ]
 }
