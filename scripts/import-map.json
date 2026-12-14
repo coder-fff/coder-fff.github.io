@@ -238,6 +238,21 @@
       ],
       "pubDate": "2026-12-13",
       "attachDir": "E:/knowledge base/web常见漏洞/attachments"
+    },
+    {
+      "file": "E:/knowledge base/web常见漏洞/未授权访问.md",
+      "slug": "wei-shouquan-fangwen",
+      "category": "xuexi-biji",
+      "title": "未授权访问",
+      "description": "定义与五类成因，Redis 5.0.5 之前免密登录，以及目录扫描直进后台、删掉 Cookie 仍能访问这两类实战中最常见的未授权形态。",
+      "tags": [
+        "未授权访问",
+        "访问控制",
+        "Redis",
+        "越权"
+      ],
+      "pubDate": "2026-12-14",
+      "attachDir": "E:/knowledge base/web常见漏洞/attachments"
     }
   ]
 }
