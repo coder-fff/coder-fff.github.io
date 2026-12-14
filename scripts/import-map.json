@@ -50,18 +50,6 @@
       "attachDir": "E:/knowledge base/web常见漏洞/attachments"
     },
     {
-      "file": "信息收集.md",
-      "slug": "xinxi-shouji",
-      "category": "xuexi-biji",
-      "title": "信息收集：常用工具与端口速查",
-      "description": "域名、子域、目录、端口、指纹各环节的常用工具，以及常见端口对应的服务与攻击面。",
-      "tags": [
-        "信息收集",
-        "端口",
-        "指纹识别"
-      ]
-    },
-    {
       "file": "内网常见漏洞.md",
       "slug": "neiwang-changjian-loudong",
       "category": "xuexi-biji",
