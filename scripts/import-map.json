@@ -241,6 +241,21 @@
       ],
       "pubDate": "2026-12-14",
       "attachDir": "E:/knowledge base/web常见漏洞/attachments"
+    },
+    {
+      "file": "E:/knowledge base/猎洞实战/并发漏洞-条件竞争.md",
+      "slug": "bingfa-loudong-tiaojian-jingzheng",
+      "category": "shentou-shizhan",
+      "title": "并发漏洞-条件竞争",
+      "description": "纵向并发、横向并发、多参数并发三种条件竞争打法，以及遇到 md5 签名校验时的三种 hash 签名绕过思路，附 Turbo Intruder 脚本。",
+      "tags": [
+        "并发",
+        "条件竞争",
+        "Turbo Intruder",
+        "签名绕过"
+      ],
+      "pubDate": "2026-12-19",
+      "attachDir": "E:/knowledge base/猎洞实战/attachments"
     }
   ]
 }
